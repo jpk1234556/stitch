@@ -1,0 +1,201 @@
+/* December/Winter theme colors */
+:root {
+  --december-primary: #c62828; /* Deep red */
+  --december-secondary: #ff9800; /* Warm orange */
+  --december-accent: #4caf50; /* Evergreen */
+  --december-light: #ffecb3; /* Warm yellow */
+  --december-dark: #1a237e; /* Deep blue */
+  --winter-sky: #bbdefb; /* Light blue */
+  --winter-snow: #f5f5f5; /* Snow white */
+  --winter-evergreen: #2e7d32; /* Dark green */
+  
+  /* Original theme colors */
+  --primary: #135bec;
+  --primary-dark: #0e45b8;
+  --background-light: #f6f6f8;
+  --background-dark: #101622;
+  --surface-light: #ffffff;
+  --surface-dark: #1a2332;
+}
+
+.App {
+  text-align: center;
+}
+
+/* Responsive design utilities */
+.responsive-container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Mobile-first responsive breakpoints */
+@media (max-width: 480px) {
+  .responsive-container {
+    padding: 0 12px;
+  }
+  
+  .mobile-hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .responsive-container {
+    max-width: 90%;
+  }
+}
+
+@media (min-width: 769px) {
+  .responsive-container {
+    max-width: 1200px;
+  }
+  
+  .desktop-hidden {
+    display: none;
+  }
+}
+
+/* December/winter themed elements */
+.december-theme {
+  background: linear-gradient(135deg, var(--winter-snow) 0%, var(--winter-sky) 100%);
+}
+
+.winter-card {
+  background: var(--surface-light);
+  border: 1px solid rgba(230, 230, 230, 0.8);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.winter-card:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.december-button {
+  background: var(--december-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.december-button:hover {
+  background: #b71c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+
+/* Responsive navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #6b7280;
+  padding: 8px 0;
+  transition: color 0.2s;
+}
+
+.bottom-nav a.active {
+  color: var(--december-primary);
+}
+
+.bottom-nav span {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Snowflake animation for December theme */
+.snowflakes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Utility classes for responsive design */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.responsive-padding {
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .responsive-padding {
+    padding: 0.5rem;
+  }
+}
+
+/* Viewport-fit for mobile devices */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-area {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Dark mode adjustments for December theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-light: #1a2332;
+    --surface-dark: #101622;
+  }
+  
+  .winter-card {
+    background: var(--surface-dark);
+    border: 1px solid rgba(60, 60, 60, 0.8);
+  }
+  
+  .december-button {
+    background: var(--december-secondary);
+  }
+  
+  .december-button:hover {
+    background: #e68a00;
+  }
+}
